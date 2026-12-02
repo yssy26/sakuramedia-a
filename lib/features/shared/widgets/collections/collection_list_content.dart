@@ -13,6 +13,7 @@ import 'package:sakuramedia/widgets/base/layout/cards/app_content_card.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/app_adaptive_card_wrap.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/grid_column_resolver.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_list_header.dart';
 
@@ -107,7 +108,10 @@ class _CollectionListContentState<T> extends State<CollectionListContent<T>> {
             onRefresh: widget.onRefresh,
             slivers: slivers,
           )
-        : CustomScrollView(slivers: slivers);
+        : AppDesktopScrollbar.builder(
+            builder: (context, controller) =>
+                CustomScrollView(controller: controller, slivers: slivers),
+          );
     final page = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

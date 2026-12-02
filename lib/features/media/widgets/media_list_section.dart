@@ -27,6 +27,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bottom_bar.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/selection_controller.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 
 enum _MediaActionKind { delete, transfer, retryThumbnails }
@@ -616,22 +617,26 @@ class _MediaListSectionState extends ConsumerState<MediaListSection> {
       }
     });
 
-    final scrollView = CustomScrollView(
-      key: Key('$keyPrefix-list-scroll-view'),
+    final scrollView = AppDesktopScrollbar(
       controller: widget.scrollController,
-      slivers: [
-        _buildBodySliver(),
-        PagedLoadMoreFooterSliver(
-          watchFooter: (ref) => ref.watch(
-            mediaBrowseProvider.select(
-              (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+      enabled: !mobile,
+      child: CustomScrollView(
+        key: Key('$keyPrefix-list-scroll-view'),
+        controller: widget.scrollController,
+        slivers: [
+          _buildBodySliver(),
+          PagedLoadMoreFooterSliver(
+            watchFooter: (ref) => ref.watch(
+              mediaBrowseProvider.select(
+                (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+              ),
             ),
+            onLoadMore: (ref) =>
+                ref.read(mediaBrowseProvider.notifier).loadMore(),
           ),
-          onLoadMore: (ref) =>
-              ref.read(mediaBrowseProvider.notifier).loadMore(),
-        ),
-        ...bottomSafeAreaSliver(context),
-      ],
+          ...bottomSafeAreaSliver(context),
+        ],
+      ),
     );
 
     final paged = ref.watch(

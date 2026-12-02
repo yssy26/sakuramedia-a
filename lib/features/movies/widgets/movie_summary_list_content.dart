@@ -20,6 +20,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
@@ -181,10 +182,14 @@ class _MovieSummaryListContentState
         slivers: <Widget>[sliver],
       );
     }
-    return CustomScrollView(
-      key: widget.scrollStorageKey,
+    return AppDesktopScrollbar(
       controller: _scrollController,
-      slivers: <Widget>[sliver],
+      enabled: !widget.mobile,
+      child: CustomScrollView(
+        key: widget.scrollStorageKey,
+        controller: _scrollController,
+        slivers: <Widget>[sliver],
+      ),
     );
   }
 

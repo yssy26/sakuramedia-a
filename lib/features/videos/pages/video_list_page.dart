@@ -35,6 +35,7 @@ import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bot
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/app_adaptive_card_grid.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
@@ -332,10 +333,13 @@ class _VideoListPageState extends ConsumerState<VideoListPage>
               onRefresh: _refreshOverview,
               slivers: <Widget>[pinnedSection],
             )
-          : CustomScrollView(
-              key: const PageStorageKey<String>('desktop:videos:list'),
+          : AppDesktopScrollbar(
               controller: _scrollController,
-              slivers: <Widget>[pinnedSection],
+              child: CustomScrollView(
+                key: const PageStorageKey<String>('desktop:videos:list'),
+                controller: _scrollController,
+                slivers: <Widget>[pinnedSection],
+              ),
             ),
     );
 

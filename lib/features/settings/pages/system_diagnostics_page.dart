@@ -6,6 +6,7 @@ import 'package:sakuramedia/features/settings/widgets/diagnostic_category_card.d
 import 'package:sakuramedia/l10n/app_localizations.dart';
 import 'package:sakuramedia/theme.dart';
 import 'package:sakuramedia/widgets/base/actions/app_button.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 
 class DesktopSystemDiagnosticsPage extends ConsumerStatefulWidget {
   const DesktopSystemDiagnosticsPage({super.key});
@@ -39,21 +40,24 @@ class _DesktopSystemDiagnosticsPageState
     final diagnostics = ref.watch(
       systemDiagnosticsProvider(SystemDiagnosticsHost.desktopPage),
     );
-    return SingleChildScrollView(
-      child: Column(
-        key: const Key('desktop-system-diagnostics-page'),
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _buildHeader(context, diagnostics),
-          SizedBox(height: spacing.xl),
-          for (final cat in diagnostics.categories) ...[
-            DiagnosticCategoryCard(
-              key: Key('diagnostic-category-${cat.label}'),
-              category: cat,
-            ),
-            SizedBox(height: spacing.lg),
+    return AppDesktopScrollbar.builder(
+      builder: (context, controller) => SingleChildScrollView(
+        controller: controller,
+        child: Column(
+          key: const Key('desktop-system-diagnostics-page'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildHeader(context, diagnostics),
+            SizedBox(height: spacing.xl),
+            for (final cat in diagnostics.categories) ...[
+              DiagnosticCategoryCard(
+                key: Key('diagnostic-category-${cat.label}'),
+                category: cat,
+              ),
+              SizedBox(height: spacing.lg),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

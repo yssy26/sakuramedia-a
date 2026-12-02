@@ -32,6 +32,7 @@ import 'package:sakuramedia/widgets/base/interaction/app_interactive_surface.dar
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/cards/app_content_card.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_footer.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/overlays/app_glass_filter_popover.dart';
@@ -288,43 +289,47 @@ class _ImageSearchContentState extends ConsumerState<ImageSearchContent> {
             surfaceColor: widget.surfaceColor,
             isLoading: searchState.isSearching && searchState.items.isNotEmpty,
             hasPreviousItems: searchState.items.isNotEmpty,
-            child: CustomScrollView(
-              key: PageStorageKey('image-search-scroll:$_scopeKey'),
+            child: AppDesktopScrollbar(
               controller: _scrollController,
-              slivers: [
-                SliverToBoxAdapter(
-                  child: _buildSearchComposer(context, searchState),
-                ),
-                if (searchState.inputKind == ImageSearchInputKind.image &&
-                    searchState.hasSource &&
-                    searchState.isPreviewExpanded) ...[
-                  SliverToBoxAdapter(child: SizedBox(height: spacing.sm)),
+              enabled: !isMobile,
+              child: CustomScrollView(
+                key: PageStorageKey('image-search-scroll:$_scopeKey'),
+                controller: _scrollController,
+                slivers: [
                   SliverToBoxAdapter(
-                    child: AppContentCard(
-                      key: const Key('desktop-image-search-preview-panel'),
-                      title: l10n.imageSearchPreviewTitle,
-                      child: Center(
-                        child: MoviePlotThumbnail(
-                          imageProvider: MemoryImage(searchState.fileBytes!),
-                          maxHeight: context.appLayoutTokens.dialogWidthSm,
-                          fit: BoxFit.contain,
-                          borderRadius: context.appRadius.mdBorder,
+                    child: _buildSearchComposer(context, searchState),
+                  ),
+                  if (searchState.inputKind == ImageSearchInputKind.image &&
+                      searchState.hasSource &&
+                      searchState.isPreviewExpanded) ...[
+                    SliverToBoxAdapter(child: SizedBox(height: spacing.sm)),
+                    SliverToBoxAdapter(
+                      child: AppContentCard(
+                        key: const Key('desktop-image-search-preview-panel'),
+                        title: l10n.imageSearchPreviewTitle,
+                        child: Center(
+                          child: MoviePlotThumbnail(
+                            imageProvider: MemoryImage(searchState.fileBytes!),
+                            maxHeight: context.appLayoutTokens.dialogWidthSm,
+                            fit: BoxFit.contain,
+                            borderRadius: context.appRadius.mdBorder,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-                SliverToBoxAdapter(child: SizedBox(height: spacing.md)),
-                _buildResultSliver(context, searchState, isMobile: isMobile),
-                if (footer != null)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.only(top: spacing.md),
-                      child: footer,
+                  ],
+                  SliverToBoxAdapter(child: SizedBox(height: spacing.md)),
+                  _buildResultSliver(context, searchState, isMobile: isMobile),
+                  if (footer != null)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: spacing.md),
+                        child: footer,
+                      ),
                     ),
-                  ),
-                ...bottomSafeAreaSliver(context),
-              ],
+                  ...bottomSafeAreaSliver(context),
+                ],
+              ),
             ),
           ),
         ),

@@ -21,6 +21,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/keep_alive_page.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_footer.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
@@ -180,21 +181,24 @@ class _DesktopActivityPageState extends ConsumerState<DesktopActivityPage>
     required String? initialError,
   }) {
     return AppKeepAlive(
-      child: CustomScrollView(
-        key: const Key('activity-overview-scroll'),
+      child: AppDesktopScrollbar(
         controller: _overviewScrollController,
-        slivers: [
-          if (initialError != null)
-            _buildInitialErrorSliver(context, initialError)
-          else ...[
-            _ActiveRunsSliver(isInitialLoading: isInitialLoading),
-            ActivityExecutableJobsSliver(
-              isInitialLoading: isInitialLoading,
-              onTriggerJob: _triggerJob,
-            ),
+        child: CustomScrollView(
+          key: const Key('activity-overview-scroll'),
+          controller: _overviewScrollController,
+          slivers: [
+            if (initialError != null)
+              _buildInitialErrorSliver(context, initialError)
+            else ...[
+              _ActiveRunsSliver(isInitialLoading: isInitialLoading),
+              ActivityExecutableJobsSliver(
+                isInitialLoading: isInitialLoading,
+                onTriggerJob: _triggerJob,
+              ),
+            ],
+            ...bottomSafeAreaSliver(context),
           ],
-          ...bottomSafeAreaSliver(context),
-        ],
+        ),
       ),
     );
   }
@@ -231,18 +235,21 @@ class _DesktopActivityPageState extends ConsumerState<DesktopActivityPage>
                 ref.read(activityCenterProvider).value?.canAutoLoadMoreTasks ??
                 false,
             onLoadMore: _notifier.loadMoreTasks,
-            child: CustomScrollView(
-              key: const Key('activity-history-scroll'),
+            child: AppDesktopScrollbar(
               controller: _historyScrollController,
-              slivers: [
-                if (initialError != null)
-                  _buildInitialErrorSliver(context, initialError)
-                else ...[
-                  _HistoryRunsSliver(isInitialLoading: isInitialLoading),
-                  if (!isInitialLoading) const _HistoryLoadMoreFooterSliver(),
+              child: CustomScrollView(
+                key: const Key('activity-history-scroll'),
+                controller: _historyScrollController,
+                slivers: [
+                  if (initialError != null)
+                    _buildInitialErrorSliver(context, initialError)
+                  else ...[
+                    _HistoryRunsSliver(isInitialLoading: isInitialLoading),
+                    if (!isInitialLoading) const _HistoryLoadMoreFooterSliver(),
+                  ],
+                  ...bottomSafeAreaSliver(context),
                 ],
-                ...bottomSafeAreaSliver(context),
-              ],
+              ),
             ),
           ),
         ),

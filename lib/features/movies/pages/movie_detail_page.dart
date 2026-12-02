@@ -22,6 +22,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_error_state.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/app_interactive_surface.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_no_pull_down_scroll_view.dart';
 import 'package:sakuramedia/widgets/base/media/images/masked_image.dart';
 
@@ -313,21 +314,25 @@ class _MovieDetailBody extends StatelessWidget {
                 ],
               );
 
-              return AppNoPullDownScrollView(
-                key: MovieDetailPage.scrollViewKey,
-                slivers: <Widget>[
-                  SliverToBoxAdapter(child: header),
-                  SliverPadding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: context.appSpacing.lg,
+              return AppDesktopScrollbar.builder(
+                enabled: !mobile,
+                builder: (context, controller) => AppNoPullDownScrollView(
+                  key: MovieDetailPage.scrollViewKey,
+                  controller: controller,
+                  slivers: <Widget>[
+                    SliverToBoxAdapter(child: header),
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: context.appSpacing.lg,
+                      ),
+                      sliver: SliverList.builder(
+                        itemCount: sections.length,
+                        itemBuilder: (context, index) => sections[index],
+                      ),
                     ),
-                    sliver: SliverList.builder(
-                      itemCount: sections.length,
-                      itemBuilder: (context, index) => sections[index],
-                    ),
-                  ),
-                  ...bottomSafeAreaSliver(context),
-                ],
+                    ...bottomSafeAreaSliver(context),
+                  ],
+                ),
               );
             },
           ),

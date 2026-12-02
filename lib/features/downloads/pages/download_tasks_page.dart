@@ -14,6 +14,7 @@ import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_sc
 import 'package:sakuramedia/widgets/base/interaction/selection/selection_controller.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 
@@ -228,12 +229,15 @@ class _DesktopDownloadTasksPageState
                   onRefresh: _refresh,
                   slivers: slivers,
                 )
-              : CustomScrollView(
+              : AppDesktopScrollbar(
                   controller: _scrollController,
-                  slivers: <Widget>[
-                    ...slivers,
-                    ...bottomSafeAreaSliver(context),
-                  ],
+                  child: CustomScrollView(
+                    controller: _scrollController,
+                    slivers: <Widget>[
+                      ...slivers,
+                      ...bottomSafeAreaSliver(context),
+                    ],
+                  ),
                 ),
         ),
       ),

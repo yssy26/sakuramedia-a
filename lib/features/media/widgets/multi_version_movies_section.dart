@@ -15,6 +15,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_confirm_dialog.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_inline_error_banner.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/forms/app_filter_chip.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_filter_drawer_scaffold.dart';
@@ -425,25 +426,29 @@ class _MultiVersionMoviesSectionState
               ],
             ),
       headerBottomSpacing: context.appSpacing.lg,
-      child: CustomScrollView(
-        key: Key('$keyPrefix-versions-scroll'),
+      child: AppDesktopScrollbar(
         controller: widget.scrollController,
-        slivers: mediaGroupPagedSlivers<MultiVersionMovieDto>(
-          context: context,
-          description: _selection.selectionMode
-              ? l10n.mediaListVersionsSelectionHint
-              : null,
-          asyncState: asyncState,
-          skeletonItems: multiVersionMoviePlaceholders(),
-          itemBuilder: (context, group, index) => _buildGroup(context, group),
-          initialErrorMessage: l10n.errorMultiVersionMovieLoadFailed,
-          emptyMessage: l10n.mediaListVersionsEmpty,
-          onReload: () => ref.read(provider.notifier).reload(),
-          onLoadMore: () => ref.read(provider.notifier).loadMore(),
-          watchFooter: (ref) => ref.watch(
-            provider.select((s) => pagedLoadMoreFooterSnapshot(s.value)),
+        enabled: !mobile,
+        child: CustomScrollView(
+          key: Key('$keyPrefix-versions-scroll'),
+          controller: widget.scrollController,
+          slivers: mediaGroupPagedSlivers<MultiVersionMovieDto>(
+            context: context,
+            description: _selection.selectionMode
+                ? l10n.mediaListVersionsSelectionHint
+                : null,
+            asyncState: asyncState,
+            skeletonItems: multiVersionMoviePlaceholders(),
+            itemBuilder: (context, group, index) => _buildGroup(context, group),
+            initialErrorMessage: l10n.errorMultiVersionMovieLoadFailed,
+            emptyMessage: l10n.mediaListVersionsEmpty,
+            onReload: () => ref.read(provider.notifier).reload(),
+            onLoadMore: () => ref.read(provider.notifier).loadMore(),
+            watchFooter: (ref) => ref.watch(
+              provider.select((s) => pagedLoadMoreFooterSnapshot(s.value)),
+            ),
+            footerLoadMore: (ref) => ref.read(provider.notifier).loadMore(),
           ),
-          footerLoadMore: (ref) => ref.read(provider.notifier).loadMore(),
         ),
       ),
     );

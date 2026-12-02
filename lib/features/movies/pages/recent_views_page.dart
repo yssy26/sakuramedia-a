@@ -8,6 +8,7 @@ import 'package:sakuramedia/routes/app_routes.dart';
 import 'package:sakuramedia/theme.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 
 /// 「最近浏览」更多页（双端共用）：影片/女优混排的海报卡网格。
 class RecentViewsPage extends ConsumerWidget {
@@ -50,7 +51,10 @@ class RecentViewsPage extends ConsumerWidget {
     }
     return AppPageRefreshScope(
       onRefresh: () => _refresh(ref),
-      child: CustomScrollView(slivers: [sliver]),
+      child: AppDesktopScrollbar.builder(
+        builder: (context, controller) =>
+            CustomScrollView(controller: controller, slivers: [sliver]),
+      ),
     );
   }
 }

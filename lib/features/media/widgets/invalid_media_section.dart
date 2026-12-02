@@ -24,6 +24,7 @@ import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bot
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/selection_controller.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_list_header.dart';
@@ -355,23 +356,27 @@ class _InvalidMediaSectionState extends ConsumerState<InvalidMediaSection>
     final content = AppFixedHeaderLayout(
       header: _buildHeader(),
       headerBottomSpacing: context.appSpacing.lg,
-      child: CustomScrollView(
-        key: const Key('invalid-media-scroll-view'),
+      child: AppDesktopScrollbar(
         controller: widget.scrollController,
-        slivers: [
-          _buildBodySliver(),
-          PagedLoadMoreFooterSliver(
-            watchFooter: (ref) => ref.watch(
-              invalidMediaProvider.select(
-                (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+        enabled: !widget.mobile,
+        child: CustomScrollView(
+          key: const Key('invalid-media-scroll-view'),
+          controller: widget.scrollController,
+          slivers: [
+            _buildBodySliver(),
+            PagedLoadMoreFooterSliver(
+              watchFooter: (ref) => ref.watch(
+                invalidMediaProvider.select(
+                  (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+                ),
               ),
+              onLoadMore: (ref) =>
+                  ref.read(invalidMediaProvider.notifier).loadMore(),
             ),
-            onLoadMore: (ref) =>
-                ref.read(invalidMediaProvider.notifier).loadMore(),
-          ),
-          SliverToBoxAdapter(child: SizedBox(height: context.appSpacing.xxl)),
-          ...bottomSafeAreaSliver(context),
-        ],
+            SliverToBoxAdapter(child: SizedBox(height: context.appSpacing.xxl)),
+            ...bottomSafeAreaSliver(context),
+          ],
+        ),
       ),
     );
 

@@ -33,6 +33,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/forms/app_filter_choice_section.dart';
 import 'package:sakuramedia/widgets/base/forms/app_segmented_control.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bottom_bar.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
@@ -170,9 +171,12 @@ class _MomentsContentState extends ConsumerState<MomentsContent>
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: <Widget>[sliver],
               )
-            : CustomScrollView(
+            : AppDesktopScrollbar(
                 controller: _scrollController,
-                slivers: <Widget>[sliver],
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: <Widget>[sliver],
+                ),
               ),
       ),
     );

@@ -20,6 +20,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_filter_result_loading_over
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
@@ -203,14 +204,17 @@ class _ActorsPageState extends ConsumerState<ActorsPage> {
           child: AppPagedLoadMoreScope(
             canLoadMore: () => _canAutoLoadMore,
             onLoadMore: _loadMore,
-            child: CustomScrollView(
-              key: const PageStorageKey<String>('desktop:actors:list'),
+            child: AppDesktopScrollbar(
               controller: _scrollController,
-              slivers: _buildListSlivers(
-                context,
-                snapshot: snapshot,
-                filter: filter,
-                updatingIds: updatingIds,
+              child: CustomScrollView(
+                key: const PageStorageKey<String>('desktop:actors:list'),
+                controller: _scrollController,
+                slivers: _buildListSlivers(
+                  context,
+                  snapshot: snapshot,
+                  filter: filter,
+                  updatingIds: updatingIds,
+                ),
               ),
             ),
           ),

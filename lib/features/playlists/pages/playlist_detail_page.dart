@@ -43,6 +43,7 @@ import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_sc
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
@@ -269,7 +270,13 @@ class _PlaylistDetailContentState extends ConsumerState<PlaylistDetailContent>
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: slivers,
           )
-        : CustomScrollView(controller: _scrollController, slivers: slivers);
+        : AppDesktopScrollbar(
+            controller: _scrollController,
+            child: CustomScrollView(
+              controller: _scrollController,
+              slivers: slivers,
+            ),
+          );
 
     final overlay = AppFilterResultLoadingOverlay(
       surfaceColor: widget.mobile

@@ -25,6 +25,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_inline_error_banner.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_section_header.dart';
 import 'package:sakuramedia/features/movies/widgets/movie_summary_grid.dart';
 
@@ -226,7 +227,10 @@ class _DiscoveryOverviewContentState
 
     return AppPageRefreshScope(
       onRefresh: _handleRefresh,
-      child: SingleChildScrollView(child: content),
+      child: AppDesktopScrollbar.builder(
+        builder: (context, controller) =>
+            SingleChildScrollView(controller: controller, child: content),
+      ),
     );
   }
 

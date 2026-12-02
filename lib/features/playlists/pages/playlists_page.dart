@@ -19,6 +19,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_mobile_skeleton.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_section_header.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -117,9 +118,11 @@ class _DesktopPlaylistsPageState extends ConsumerState<DesktopPlaylistsPage> {
     ];
     final spacing = context.appSpacing;
 
-    return CustomScrollView(
-      key: const Key('desktop-playlists-scroll'),
-      slivers: [
+    return AppDesktopScrollbar.builder(
+      builder: (context, controller) => CustomScrollView(
+        key: const Key('desktop-playlists-scroll'),
+        controller: controller,
+        slivers: [
         if (systemPlaylists.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: AppSectionHeader(
@@ -162,6 +165,7 @@ class _DesktopPlaylistsPageState extends ConsumerState<DesktopPlaylistsPage> {
         ],
         SliverToBoxAdapter(child: SizedBox(height: spacing.lg)),
       ],
+      ),
     );
   }
 

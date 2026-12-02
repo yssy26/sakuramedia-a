@@ -17,6 +17,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/selection_controller.dart';
 import 'package:sakuramedia/widgets/base/layout/cards/app_notice_card.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
@@ -135,31 +136,35 @@ class _MovieSubscriptionListSectionState
           canLoadMore: () =>
               ref.read(managerProvider).value?.paged.canAutoLoadMore ?? false,
           onLoadMore: () => ref.read(managerProvider.notifier).loadMore(),
-          child: CustomScrollView(
-            key: PageStorageKey(managerProvider),
+          child: AppDesktopScrollbar(
             controller: effectiveScrollController,
-            slivers: [
-              SliverToBoxAdapter(
-                child: AppNoticeCard(
-                  leadingIcon: Icons.info_outline_rounded,
-                  description: AppLocalizations.of(
-                    context,
-                  ).subscriptionQueryExplanation,
-                ),
-              ),
-              SliverToBoxAdapter(child: SizedBox(height: spacing.md)),
-              _ListBodySliver(mobile: mobile, selection: _selection),
-              PagedLoadMoreFooterSliver(
-                watchFooter: (ref) => ref.watch(
-                  managerProvider.select(
-                    (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+            enabled: !mobile,
+            child: CustomScrollView(
+              key: PageStorageKey(managerProvider),
+              controller: effectiveScrollController,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: AppNoticeCard(
+                    leadingIcon: Icons.info_outline_rounded,
+                    description: AppLocalizations.of(
+                      context,
+                    ).subscriptionQueryExplanation,
                   ),
                 ),
-                onLoadMore: (ref) =>
-                    ref.read(managerProvider.notifier).loadMore(),
-              ),
-              ...bottomSafeAreaSliver(context),
-            ],
+                SliverToBoxAdapter(child: SizedBox(height: spacing.md)),
+                _ListBodySliver(mobile: mobile, selection: _selection),
+                PagedLoadMoreFooterSliver(
+                  watchFooter: (ref) => ref.watch(
+                    managerProvider.select(
+                      (s) => pagedLoadMoreFooterSnapshot(s.value?.paged),
+                    ),
+                  ),
+                  onLoadMore: (ref) =>
+                      ref.read(managerProvider.notifier).loadMore(),
+                ),
+                ...bottomSafeAreaSliver(context),
+              ],
+            ),
           ),
         ),
       ),

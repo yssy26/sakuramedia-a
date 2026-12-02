@@ -17,6 +17,7 @@ import 'package:sakuramedia/theme.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_section_error.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/overlays/app_action_menu.dart';
 import 'package:sakuramedia/features/movies/widgets/movie_summary_grid.dart';
@@ -151,18 +152,21 @@ class _BlacklistedMoviesSectionState
           false,
       onLoadMore: () =>
           ref.read(movieSummaryProvider(_scope).notifier).loadMore(),
-      child: CustomScrollView(
+      child: AppDesktopScrollbar(
         controller: _scrollController,
-        slivers: [
-          AppSkeletonizer.sliver(
-            enabled: isLoading,
-            child: SliverPadding(
-              // 与系统设置其它分类页一致的内边距（右侧 + 底部）。
-              padding: EdgeInsets.only(right: spacing.lg, bottom: spacing.xxl),
-              sliver: SliverMainAxisGroup(slivers: slivers),
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            AppSkeletonizer.sliver(
+              enabled: isLoading,
+              child: SliverPadding(
+                // 与系统设置其它分类页一致的内边距（右侧 + 底部）。
+                padding: EdgeInsets.only(right: spacing.lg, bottom: spacing.xxl),
+                sliver: SliverMainAxisGroup(slivers: slivers),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

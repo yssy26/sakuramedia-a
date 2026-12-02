@@ -24,6 +24,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/layout/cards/app_notice_card.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_bottom_safe_area_sliver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_list_header.dart';
@@ -152,32 +153,36 @@ class _CatalogSearchPageState extends ConsumerState<CatalogSearchPage>
             SizedBox(height: spacing.lg),
           ],
         ),
-        child: CustomScrollView(
-          slivers: [
-            if (state.streamStatus != null)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: spacing.md),
-                  child: CatalogSearchStreamStatusCard(
-                    status: state.streamStatus!,
-                  ),
-                ),
-              ),
-            if (state.sourceErrors.isNotEmpty)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: spacing.md),
-                  child: AppNoticeCard(
-                    leadingIcon: Icons.warning_amber_rounded,
-                    description: l10n.searchSourceErrors(
-                      state.sourceErrors.map((e) => e.sourceName).join(', '),
+        child: AppDesktopScrollbar.builder(
+          enabled: !widget.mobile,
+          builder: (context, controller) => CustomScrollView(
+            controller: controller,
+            slivers: [
+              if (state.streamStatus != null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: spacing.md),
+                    child: CatalogSearchStreamStatusCard(
+                      status: state.streamStatus!,
                     ),
                   ),
                 ),
-              ),
-            _buildBodySliver(context, state),
-            ...bottomSafeAreaSliver(context),
-          ],
+              if (state.sourceErrors.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: spacing.md),
+                    child: AppNoticeCard(
+                      leadingIcon: Icons.warning_amber_rounded,
+                      description: l10n.searchSourceErrors(
+                        state.sourceErrors.map((e) => e.sourceName).join(', '),
+                      ),
+                    ),
+                  ),
+                ),
+              _buildBodySliver(context, state),
+              ...bottomSafeAreaSliver(context),
+            ],
+          ),
         ),
       ),
     );

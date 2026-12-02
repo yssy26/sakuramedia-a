@@ -28,6 +28,7 @@ import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_sc
 import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bottom_bar.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/grid_column_resolver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_list_header.dart';
 import 'package:sakuramedia/widgets/shell/mobile/app_mobile_subpage_shell.dart';
@@ -308,22 +309,26 @@ class _MomentCollectionDetailContentState
           spacing: spacing.md,
           orientation: AppCardGridOrientation.landscape,
         );
-        return GridView.builder(
-          key: Key('$_keyPrefix-detail-grid'),
-          padding: _isMobile
-              ? EdgeInsets.only(
-                  bottom: spacing.lg + MediaQuery.paddingOf(context).bottom,
-                )
-              : EdgeInsets.zero,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            mainAxisSpacing: spacing.md,
-            crossAxisSpacing: spacing.md,
-            childAspectRatio: 16 / 9,
+        return AppDesktopScrollbar.builder(
+          enabled: !_isMobile,
+          builder: (context, controller) => GridView.builder(
+            key: Key('$_keyPrefix-detail-grid'),
+            controller: controller,
+            padding: _isMobile
+                ? EdgeInsets.only(
+                    bottom: spacing.lg + MediaQuery.paddingOf(context).bottom,
+                  )
+                : EdgeInsets.zero,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisSpacing: spacing.md,
+              crossAxisSpacing: spacing.md,
+              childAspectRatio: 16 / 9,
+            ),
+            itemCount: points.length,
+            itemBuilder: (context, index) =>
+                _buildGridCard(context, points[index]),
           ),
-          itemCount: points.length,
-          itemBuilder: (context, index) =>
-              _buildGridCard(context, points[index]),
         );
       },
     );

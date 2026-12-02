@@ -15,6 +15,7 @@ import 'package:sakuramedia/theme.dart';
 import 'package:sakuramedia/widgets/base/actions/app_button.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/layout/cards/app_content_card.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_tab_bar.dart';
 
 /// 媒体导入入口。提交后任务进度和结果统一在任务中心通过 `/system/task-runs`
@@ -150,9 +151,12 @@ class _MediaImportPageState extends ConsumerState<MediaImportPage>
       '${_description(l10n)} ${l10n.mediaImportDescriptionSuffix}',
       style: isMobile ? context.appText.bodySoft : context.appText.caption,
     );
-    final content = CustomScrollView(
-      key: const Key('media-import-page'),
-      slivers: [
+    final content = AppDesktopScrollbar.builder(
+      enabled: !isMobile,
+      builder: (context, controller) => CustomScrollView(
+        key: const Key('media-import-page'),
+        controller: controller,
+        slivers: [
         SliverToBoxAdapter(
           child: AppTabBar(
             controller: _tabController,
@@ -211,6 +215,7 @@ class _MediaImportPageState extends ConsumerState<MediaImportPage>
             ),
           ),
       ],
+      ),
     );
     if (!isMobile) return content;
     return Column(

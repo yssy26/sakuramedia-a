@@ -34,6 +34,7 @@ import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_sc
 import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bottom_bar.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/grid_column_resolver.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_list_header.dart';
 import 'package:sakuramedia/widgets/base/overlays/app_adaptive_modal.dart';
@@ -344,21 +345,24 @@ class _ClipCollectionDetailContentState
           spacing: spacing.md,
           orientation: AppCardGridOrientation.landscape,
         );
-        return GridView.builder(
-          key: Key('$_keyPrefix-detail-grid'),
-          padding: _isMobile
-              ? EdgeInsets.only(
-                  bottom: spacing.lg + MediaQuery.paddingOf(context).bottom,
-                )
-              : EdgeInsets.zero,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            mainAxisSpacing: spacing.md,
-            crossAxisSpacing: spacing.md,
-            childAspectRatio: 16 / 9,
-          ),
-          itemCount: clips.length,
-          itemBuilder: (context, index) {
+        return AppDesktopScrollbar.builder(
+          enabled: !_isMobile,
+          builder: (context, controller) => GridView.builder(
+            key: Key('$_keyPrefix-detail-grid'),
+            controller: controller,
+            padding: _isMobile
+                ? EdgeInsets.only(
+                    bottom: spacing.lg + MediaQuery.paddingOf(context).bottom,
+                  )
+                : EdgeInsets.zero,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              mainAxisSpacing: spacing.md,
+              crossAxisSpacing: spacing.md,
+              childAspectRatio: 16 / 9,
+            ),
+            itemCount: clips.length,
+            itemBuilder: (context, index) {
             final clip = clips[index];
             if (_isMobile) {
               return ClipGridCard(
@@ -424,6 +428,7 @@ class _ClipCollectionDetailContentState
               ],
             );
           },
+          ),
         );
       },
     );

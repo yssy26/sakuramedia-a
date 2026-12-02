@@ -25,6 +25,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
@@ -202,15 +203,18 @@ class _RankingsPageState extends ConsumerState<RankingsPage>
           child: AppPagedLoadMoreScope(
             canLoadMore: () => _canAutoLoadMore,
             onLoadMore: _ranking.loadMore,
-            child: CustomScrollView(
-              key: const PageStorageKey<String>('desktop:rankings:list'),
+            child: AppDesktopScrollbar(
               controller: _scrollController,
-              slivers: [
-                SliverMainAxisGroup(
-                  key: const Key('desktop-rankings-page'),
-                  slivers: _buildListSlivers(context, view),
-                ),
-              ],
+              child: CustomScrollView(
+                key: const PageStorageKey<String>('desktop:rankings:list'),
+                controller: _scrollController,
+                slivers: [
+                  SliverMainAxisGroup(
+                    key: const Key('desktop-rankings-page'),
+                    slivers: _buildListSlivers(context, view),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

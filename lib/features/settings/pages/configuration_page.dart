@@ -21,6 +21,7 @@ import 'package:sakuramedia/l10n/app_localizations.dart';
 import 'package:sakuramedia/theme.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_confirm_dialog.dart';
 import 'package:sakuramedia/widgets/base/layout/cards/app_settings_rail.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_back_guard.dart';
 
 class DesktopConfigurationPage extends ConsumerStatefulWidget {
@@ -350,13 +351,16 @@ class _DesktopConfigurationPageState
     }
     final child = tab.builder(active);
     if (tab.selfScrolling) return child;
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.only(
-          right: context.appSpacing.lg,
-          bottom: context.appSpacing.xxl,
+    return AppDesktopScrollbar.builder(
+      builder: (context, controller) => SingleChildScrollView(
+        controller: controller,
+        child: Padding(
+          padding: EdgeInsets.only(
+            right: context.appSpacing.lg,
+            bottom: context.appSpacing.xxl,
+          ),
+          child: child,
         ),
-        child: child,
       ),
     );
   }

@@ -32,6 +32,7 @@ import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_sc
 import 'package:sakuramedia/widgets/base/interaction/selection/app_selection_bottom_bar.dart';
 import 'package:sakuramedia/widgets/base/interaction/selection/multi_select_state_mixin.dart';
 import 'package:sakuramedia/widgets/base/layout/grids/app_adaptive_card_grid.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_pinned_list_header.dart';
 import 'package:sakuramedia/widgets/base/media/images/masked_image.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
@@ -206,10 +207,14 @@ class _VideoCollectionDetailContentState
                     : context.appColors.surfaceElevated),
             isLoading: state.filterUpdate.isLoading,
             hasPreviousItems: state.items.isNotEmpty,
-            child: CustomScrollView(
-              key: _isMobile ? Key('${widget.keyPrefix}-detail-scroll') : null,
+            child: AppDesktopScrollbar(
               controller: _itemsScrollController,
-              slivers: slivers,
+              enabled: !_isMobile,
+              child: CustomScrollView(
+                key: _isMobile ? Key('${widget.keyPrefix}-detail-scroll') : null,
+                controller: _itemsScrollController,
+                slivers: slivers,
+              ),
             ),
           ),
         ),

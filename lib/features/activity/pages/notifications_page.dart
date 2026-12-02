@@ -11,6 +11,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_filter_result_loading_over
 import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/interaction/refresh/app_page_refresh_scope.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_adaptive_refresh_scroll_view.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_footer.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_paged_load_more_scope.dart';
@@ -158,10 +159,13 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage>
               cacheExtent: 0,
               slivers: slivers,
             )
-          : CustomScrollView(
+          : AppDesktopScrollbar(
               controller: _scrollController,
-              cacheExtent: 0,
-              slivers: slivers,
+              child: CustomScrollView(
+                controller: _scrollController,
+                cacheExtent: 0,
+                slivers: slivers,
+              ),
             ),
     );
 

@@ -16,6 +16,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_inline_error_banner.dart';
 import 'package:sakuramedia/widgets/base/feedback/app_toast.dart';
 import 'package:sakuramedia/widgets/base/forms/app_filter_choice_section.dart';
 import 'package:sakuramedia/widgets/base/forms/app_segmented_control.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/scrolling/app_fixed_header_layout.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_glass_list_header.dart';
 import 'package:sakuramedia/widgets/base/navigation/app_mobile_filter_drawer_scaffold.dart';
@@ -232,29 +233,33 @@ class _DuplicateMediaSectionState extends ConsumerState<DuplicateMediaSection> {
               ],
             ),
       headerBottomSpacing: context.appSpacing.lg,
-      child: CustomScrollView(
-        key: Key('$keyPrefix-duplicate-scroll-view'),
+      child: AppDesktopScrollbar(
         controller: widget.scrollController,
-        slivers: mediaGroupPagedSlivers<DuplicateMediaGroupDto>(
-          context: context,
-          description: _selection.selectionMode
-              ? l10n.mediaListDuplicateSelectionHint
-              : l10n.mediaListDuplicateDescription,
-          descriptionKey: Key('$keyPrefix-duplicate-description'),
-          asyncState: asyncState,
-          skeletonItems: duplicateMediaGroupPlaceholders(),
-          itemBuilder: (context, group, index) => _buildGroup(context, group),
-          initialErrorMessage: l10n.errorDuplicateMediaLoadFailed,
-          emptyMessage: l10n.mediaListDuplicateEmpty,
-          onReload: () => ref.read(provider.notifier).reload(),
-          onLoadMore: () => ref.read(provider.notifier).loadMore(),
-          watchFooter: (ref) => ref.watch(
-            duplicateMediaProvider(
-              kind,
-            ).select((s) => pagedLoadMoreFooterSnapshot(s.value)),
+        enabled: !mobile,
+        child: CustomScrollView(
+          key: Key('$keyPrefix-duplicate-scroll-view'),
+          controller: widget.scrollController,
+          slivers: mediaGroupPagedSlivers<DuplicateMediaGroupDto>(
+            context: context,
+            description: _selection.selectionMode
+                ? l10n.mediaListDuplicateSelectionHint
+                : l10n.mediaListDuplicateDescription,
+            descriptionKey: Key('$keyPrefix-duplicate-description'),
+            asyncState: asyncState,
+            skeletonItems: duplicateMediaGroupPlaceholders(),
+            itemBuilder: (context, group, index) => _buildGroup(context, group),
+            initialErrorMessage: l10n.errorDuplicateMediaLoadFailed,
+            emptyMessage: l10n.mediaListDuplicateEmpty,
+            onReload: () => ref.read(provider.notifier).reload(),
+            onLoadMore: () => ref.read(provider.notifier).loadMore(),
+            watchFooter: (ref) => ref.watch(
+              duplicateMediaProvider(
+                kind,
+              ).select((s) => pagedLoadMoreFooterSnapshot(s.value)),
+            ),
+            footerLoadMore: (ref) =>
+                ref.read(duplicateMediaProvider(kind).notifier).loadMore(),
           ),
-          footerLoadMore: (ref) =>
-              ref.read(duplicateMediaProvider(kind).notifier).loadMore(),
         ),
       ),
     );

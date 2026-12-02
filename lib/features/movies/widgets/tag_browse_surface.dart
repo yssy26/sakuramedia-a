@@ -18,6 +18,7 @@ import 'package:sakuramedia/widgets/base/feedback/app_skeletonizer.dart';
 import 'package:sakuramedia/widgets/base/forms/app_glass_search_field.dart';
 import 'package:sakuramedia/widgets/base/forms/app_text_field.dart';
 import 'package:sakuramedia/widgets/base/interaction/app_interactive_surface.dart';
+import 'package:sakuramedia/widgets/base/layout/scrolling/app_desktop_scrollbar.dart';
 import 'package:sakuramedia/widgets/base/layout/surface/app_surface.dart';
 
 export 'package:sakuramedia/features/movies/widgets/tag_selector_panel.dart'
@@ -74,28 +75,32 @@ class _TagBrowseSurfaceState extends ConsumerState<TagBrowseSurface> {
     return Column(
       children: <Widget>[
         Expanded(
-          child: SingleChildScrollView(
-            key: const Key('tags-browse-scroll'),
-            padding: EdgeInsets.only(
-              top: widget.mobile ? spacing.lg : spacing.xxl,
-              bottom: spacing.xxl,
-              left: widget.mobile ? 0 : spacing.xl,
-              right: widget.mobile ? 0 : spacing.xl,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    _buildHero(context, selection),
-                    if (selection.hasSelection) ...<Widget>[
-                      SizedBox(height: spacing.lg),
-                      _buildSelectedStrip(context, selection, notifier),
+          child: AppDesktopScrollbar.builder(
+            enabled: !widget.mobile,
+            builder: (context, controller) => SingleChildScrollView(
+              key: const Key('tags-browse-scroll'),
+              controller: controller,
+              padding: EdgeInsets.only(
+                top: widget.mobile ? spacing.lg : spacing.xxl,
+                bottom: spacing.xxl,
+                left: widget.mobile ? 0 : spacing.xl,
+                right: widget.mobile ? 0 : spacing.xl,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      _buildHero(context, selection),
+                      if (selection.hasSelection) ...<Widget>[
+                        SizedBox(height: spacing.lg),
+                        _buildSelectedStrip(context, selection, notifier),
+                      ],
+                      SizedBox(height: spacing.xl),
+                      _buildBody(context, selection, notifier),
                     ],
-                    SizedBox(height: spacing.xl),
-                    _buildBody(context, selection, notifier),
-                  ],
+                  ),
                 ),
               ),
             ),
